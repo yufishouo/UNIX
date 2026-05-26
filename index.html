@@ -1,0 +1,2898 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的個人主頁</title>
+    <!-- 引入 Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* 顏色變數設定 (深邃星空藍 🌌) */
+            --bg-color: #0f172a;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.4);
+            --glass-bg: rgba(30, 41, 59, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --star-color: #38bdf8;
+        }
+
+        /* 賽博粉紫主題 🪐 */
+        body.theme-cyber {
+            --bg-color: #160828;
+            --text-primary: #fdf2ff;
+            --text-secondary: #c084fc;
+            --accent: #f43f5e;
+            --accent-glow: rgba(244, 63, 94, 0.4);
+            --glass-bg: rgba(48, 12, 84, 0.55);
+            --glass-border: rgba(244, 63, 94, 0.15);
+            --star-color: #f43f5e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            /* 背景加上微光暈效果 */
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.12) 0%, transparent 40%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 4rem 2rem;
+            gap: 4rem;
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1), color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        /* 頂級設計：微透光網格網孔 (Cyber Grid) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        body.theme-cyber {
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(244, 63, 94, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.12) 0%, transparent 40%);
+        }
+
+        body.theme-cyber::before {
+            background-image: 
+                linear-gradient(to right, rgba(244, 63, 94, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(244, 63, 94, 0.02) 1px, transparent 1px);
+        }
+
+        /* 滾動條進度條 (Awwwards Style) */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            width: 0%; height: 3px;
+            background: linear-gradient(90deg, var(--accent) 0%, #a855f7 100%);
+            z-index: 99999;
+            transition: width 0.1s ease-out;
+        }
+
+        /* 頂級世界級自訂遊標樣式 */
+        .custom-cursor {
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 999999;
+            transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), height 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s, border-color 0.3s;
+            mix-blend-mode: difference;
+        }
+
+        .custom-cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 999999;
+            transition: background-color 0.3s;
+        }
+
+        /* 當滑鼠懸停在互動按鈕、卡片時遊標放大 */
+        body.cursor-hover .custom-cursor {
+            width: 65px;
+            height: 65px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        @media (min-width: 769px) {
+            body, a, button, select, .puzzle-tile, .gallery-item, .skill-card {
+                cursor: none !important;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* ----- 左側文字介紹區塊 ----- */
+        .intro-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            animation: slideUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .greeting {
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .bio {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            font-weight: 300;
+            max-width: 90%;
+        }
+
+        /* 玻璃擬態質感的卡片 */
+        .details-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            margin-top: 1.5rem;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .details-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .details-card h3 {
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .details-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .details-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 興趣項目的 Hover 效果與排版 */
+        .hobby-item {
+            padding-left: 1rem;
+            border-left: 3px solid transparent;
+            transition: border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 1.8rem;
+        }
+
+        .hobby-item:hover {
+            border-left-color: var(--accent);
+            transform: translateX(6px);
+        }
+
+        .details-card .hobby-item h3 {
+            margin-bottom: 0.4rem;
+            letter-spacing: 1px;
+            font-size: 1.35rem;
+        }
+
+        .details-card .hobby-item p {
+            margin-bottom: 0;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* 名字的螢光筆高亮效果 */
+        .name-highlight {
+            color: var(--accent);
+            -webkit-text-fill-color: var(--accent); /* 強制覆寫父層 h1 的透明填充色，避免名字隱形 */
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+
+        .name-highlight::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 6px;
+            bottom: 8px;
+            left: 0;
+            background: var(--accent-glow);
+            border-radius: 3px;
+            z-index: -1;
+        }
+
+        /* 畫廊圖片的覆蓋層與特效 */
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, transparent 60%, rgba(15, 23, 42, 0.8));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+        
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--glass-border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* ----- 右側照片區塊 (瀑布流畫廊) ----- */
+        .image-section {
+            position: relative;
+            width: 100%;
+            column-count: 2;
+            column-gap: 1.5rem;
+            animation: fadeIn 1s ease-out 0.4s forwards;
+            opacity: 0;
+            padding: 1rem;
+        }
+
+        /* 發光底色 */
+        .glow {
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            background: var(--accent-glow);
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--glass-bg);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.2);
+            border-color: var(--accent);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* ----- 動畫定義 ----- */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ----- 響應式設計 (RWD) ----- */
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .intro-section {
+                text-align: center;
+                align-items: center;
+            }
+
+            .bio {
+                max-width: 100%;
+            }
+
+            .details-card {
+                text-align: left;
+                width: 100%;
+                max-width: 600px;
+            }
+
+            .image-section {
+                column-count: 3;
+                margin-top: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem;
+            }
+
+            .image-section {
+                column-count: 2;
+                column-gap: 1rem;
+                padding: 0;
+            }
+
+            .gallery-item {
+                margin-bottom: 1rem;
+            }
+        }
+
+        /* ----- 拼圖遊戲區塊 ----- */
+        .puzzle-section {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: slideUp 0.8s ease-out 0.6s forwards;
+            opacity: 0;
+            margin-bottom: 4rem;
+        }
+
+        .puzzle-section h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .puzzle-section p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .puzzle-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+
+        .puzzle-controls select {
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--text-primary);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: inherit;
+            outline: none;
+            cursor: pointer;
+        }
+
+        #puzzle-board {
+            width: fit-content;
+            height: fit-content;
+            display: grid;
+            gap: 2px;
+            background: var(--glass-border);
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            padding: 2px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow);
+            transition: box-shadow 0.3s ease;
+        }
+
+        #puzzle-board:hover {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent);
+        }
+
+        .puzzle-tile {
+            background-image: url('IMG_1463.JPG');
+            /* 使用偶像照片 */
+            cursor: pointer;
+            transition: filter 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+            border-radius: 4px;
+            border: 2px solid transparent;
+            box-sizing: border-box;
+        }
+
+        .puzzle-tile:hover {
+            filter: brightness(1.1);
+        }
+
+        .puzzle-tile:active {
+            transform: scale(0.95);
+        }
+
+        .puzzle-tile.selected {
+            border-color: var(--accent);
+            transform: scale(0.92);
+            filter: brightness(1.2);
+            z-index: 10;
+        }
+
+        #shuffle-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        #shuffle-btn:hover {
+            background: #0ea5e9;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        /* ----- 星空 Canvas 背景 ----- */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* ----- 技術領域與專業技能 ----- */
+        .skills-section {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: slideUp 0.8s ease-out 0.5s forwards;
+            opacity: 0;
+            margin-bottom: 3rem;
+        }
+
+        .skills-section h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .skills-section p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .skill-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 15px var(--accent-color);
+        }
+
+        .skill-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover .skill-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .skill-card h3 {
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .skill-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        /* ----- 🎵 K-Pop 懸浮音樂播放器 ----- */
+        .music-player {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 0.6rem 1.2rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px var(--accent-glow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 320px;
+        }
+
+        .music-player:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px var(--accent);
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .music-player-inner {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .track-art-wrapper {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow);
+            flex-shrink: 0;
+        }
+
+        .track-art {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: spin 8s linear infinite;
+            animation-play-state: paused;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .track-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 110px;
+        }
+
+        .track-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 120px;
+        }
+
+        .track-artist {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-left: 0.2rem;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .control-btn:hover {
+            color: var(--accent);
+            transform: scale(1.15);
+        }
+
+        .control-btn.play-btn {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            background: var(--accent);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        .control-btn.play-btn:hover {
+            color: #fff;
+            background: #0ea5e9;
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        /* 模擬音訊波形動畫 */
+        .equalizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+            margin-top: 4px;
+        }
+
+        .equalizer .bar {
+            width: 2px;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 1px;
+            transition: height 0.15s ease;
+        }
+
+        .equalizer.playing .bar {
+            animation: bounce 0.8s ease infinite alternate;
+        }
+
+        .equalizer.playing .bar:nth-child(1) { animation-delay: 0.1s; }
+        .equalizer.playing .bar:nth-child(2) { animation-delay: 0.3s; }
+        .equalizer.playing .bar:nth-child(3) { animation-delay: 0.2s; }
+        .equalizer.playing .bar:nth-child(4) { animation-delay: 0.5s; }
+        .equalizer.playing .bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            from { height: 3px; }
+            to { height: 12px; }
+        }
+
+        /* RWD 調整 */
+        @media (max-width: 768px) {
+            .music-player {
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: 1.5rem;
+                width: calc(100% - 3rem);
+                max-width: 340px;
+            }
+            .music-player:hover {
+                transform: translateX(-50%) translateY(-3px);
+            }
+        }
+
+        /* ----- 🎨 主題切換按鈕 ----- */
+        .theme-toggle-btn {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 10px var(--accent-glow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: rotate(360deg) scale(1.1);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* ----- 🔊 太空音效切換按鈕 ----- */
+        .sound-toggle-btn {
+            position: fixed;
+            top: 2rem;
+            right: 6rem;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 10px var(--accent-glow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+        }
+
+        .sound-toggle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* ----- 💫 3D 卡片玻璃偏光反射效果 ----- */
+        .details-card::after, .skill-card::after, .puzzle-section::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: inherit;
+            background: radial-gradient(220px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(255, 255, 255, 0.08), transparent 60%);
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .details-card:hover::after, .skill-card:hover::after, .puzzle-section:hover::after {
+            opacity: 1;
+        }
+
+        /* 確保卡片內部內容處於 Spotlight 和 Sheen 光影層之上 */
+        .details-card > *, .skill-card > *, .puzzle-section > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ----- 📸 Fullscreen Photo Lightbox ----- */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            max-width: 90%;
+            max-height: 85%;
+            transform: scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-img-wrapper {
+            border: 2px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6), 0 0 30px var(--accent-glow);
+            max-height: 65vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-color);
+        }
+
+        .lightbox-img-wrapper img {
+            max-width: 100%;
+            max-height: 65vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-caption {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            text-align: center;
+            max-width: 600px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .lightbox-caption h4 {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .lightbox-caption p {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem; right: 2rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 100000;
+            outline: none;
+        }
+
+        .lightbox-close:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 100000;
+            outline: none;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .lightbox-nav.prev { left: 2rem; }
+        .lightbox-nav.next { right: 2rem; }
+
+        /* ----- 💬 星球選擇器樣式 ----- */
+        .planet-picker-item {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .planet-picker-item:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .planet-picker-item.selected {
+            border-color: #fff;
+            transform: scale(1.2);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        /* ----- 💻 終端機打字歡迎區塊 ----- */
+        .terminal-container {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 15px var(--accent-glow);
+            margin-bottom: 1.5rem;
+            text-align: left;
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            align-self: flex-start;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 頂級 CRT 螢幕掃描線特效 */
+        .terminal-container::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+            z-index: 2;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        /* 語法高亮樣式 */
+        .term-prompt { color: var(--accent); opacity: 0.7; font-weight: bold; }
+        .term-cmd { color: var(--text-primary); }
+        .term-ok { color: #22c55e; font-weight: bold; }
+        .term-accent { color: var(--accent); font-weight: bold; }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .terminal-header .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .terminal-header .dot.red { background: #ef4444; }
+        .terminal-header .dot.yellow { background: #eab308; }
+        .terminal-header .dot.green { background: #22c55e; }
+
+        .terminal-title {
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+            margin-left: auto;
+            letter-spacing: 0.5px;
+        }
+
+        .terminal-body {
+            line-height: 1.5;
+            white-space: pre-wrap;
+            min-height: 54px;
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 14px;
+            background: var(--accent);
+            margin-left: 2px;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* 終端機載入完後的漸現動畫 */
+        .intro-section > *:not(.terminal-container) {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .intro-section.loaded > *:not(.terminal-container) {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ----- 🪐 3D 卡片滑鼠光源追隨 (Mouse Spotlight Glow) ----- */
+        .details-card, .skill-card, .puzzle-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .details-card::before, .skill-card::before, .puzzle-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: inherit;
+            background: radial-gradient(350px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), var(--accent-glow), transparent 60%);
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .details-card:hover::before, .skill-card:hover::before, .puzzle-section:hover::before {
+            opacity: 1;
+        }
+
+        /* 確保卡片內部的內容在 Spotlight 背景層之上 */
+        .details-card > *, .skill-card > *, .puzzle-section > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ----- 💬 宇宙悄悄話留言板樣式 ----- */
+        .guestbook-section {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            animation: slideUp 0.8s ease-out 0.6s forwards;
+            opacity: 0;
+        }
+
+        .guestbook-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        .guestbook-form .input-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .guestbook-form input[type="text"], 
+        .guestbook-form textarea {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: inherit;
+            padding: 0.8rem 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .guestbook-form input[type="text"]:focus, 
+        .guestbook-form textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow);
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        .guestbook-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0 2rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .submit-btn:hover {
+            background: #0ea5e9;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        /* 留言氣泡展示 */
+        .messages-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+            text-align: left;
+        }
+
+        /* 客製化留言板滾動條 */
+        .messages-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .messages-list::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.2);
+        }
+        .messages-list::-webkit-scrollbar-thumb {
+            background: var(--glass-border);
+            border-radius: 3px;
+        }
+
+        .message-bubble {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: all 0.4s ease;
+            animation: bubbleIn 0.5s ease-out forwards;
+        }
+
+        @keyframes bubbleIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-bubble:hover {
+            border-color: var(--accent-glow);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .planet-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .planet-avatar::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--planet-gradient);
+            border-radius: 50%;
+        }
+
+        .message-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .visitor-name-tag {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .msg-time {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        .msg-text {
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* ----- 🚀 磨砂玻璃頁尾 ----- */
+        .footer-section {
+            width: 100vw;
+            background: rgba(15, 23, 42, 0.85);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 2rem 2rem 2rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            margin-top: auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            animation: slideUp 0.8s ease-out 0.7s forwards;
+            opacity: 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 3rem;
+            text-align: left;
+        }
+
+        .footer-left h3 {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-left p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 90%;
+        }
+
+        .footer-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+        .status-text {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            font-size: 1.3rem;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 12px var(--accent-glow);
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+            max-width: 1200px;
+            padding-top: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            .footer-left p {
+                max-width: 100%;
+            }
+            .footer-right {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Awwwards 滾動進度條 -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- 世界級 Awwwards 游標 -->
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
+
+    <!-- 宇宙星空背景畫布 -->
+    <canvas id="starfield"></canvas>
+
+    <!-- 🎨 主題切換按鈕 -->
+    <button id="theme-toggle" class="theme-toggle-btn magnetic" title="切換主題小宇宙">🌌</button>
+    <!-- 🔊 太空音效切換按鈕 -->
+    <button id="sound-toggle" class="sound-toggle-btn magnetic" title="開啟太空音效">🔇</button>
+
+    <div class="container">
+        <!-- 左側：文字介紹區塊 -->
+        <div class="intro-section">
+            <!-- 💻 終端機打字歡迎區塊 -->
+            <div class="terminal-container" id="terminal-card">
+                <div class="terminal-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="terminal-title">bash - visitor@hy-space:~</span>
+                </div>
+                <div class="terminal-body">
+                    <div id="terminal-history"></div>
+                    <div id="terminal-text-wrapper"><span id="terminal-text"></span><span class="terminal-cursor"></span></div>
+                    <div id="terminal-active-line" style="display: none; align-items: center; position: relative; width: 100%; margin-top: 4px;">
+                        <span class="term-prompt">&gt; </span>
+                        <span id="terminal-input-display" style="color: var(--text-primary); white-space: pre-wrap; word-break: break-all; margin-left: 4px;"></span>
+                        <span class="terminal-cursor"></span>
+                        <input type="text" id="terminal-hidden-input" autocomplete="off" style="position: absolute; opacity: 0; width: 1px; height: 1px; border: none; outline: none; z-index: -1;">
+                    </div>
+                </div>
+            </div>
+
+            <span class="greeting">Welcome to my universe 🌌</span>
+            <h1>你好，我是<br><span class="name-highlight">顏宏育</span></h1>
+            <p class="bio">
+                目前就讀於<strong>逢甲大學資訊工程學系</strong>。這裡不僅是我記錄日常與愛好的一方天地，更是展現個人風格的數位空間。如果你也著迷於深色模式的靜謐，或是宇宙星空的神秘，相信你一定會喜歡這裡的氛圍！
+            </p>
+
+            <!-- 詳細資訊卡片 -->
+            <div class="details-card">
+                <p style="color: var(--text-primary); margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8;">
+                    平時除了在程式碼的世界裡探索，我的生活也由許多美好事物拼湊而成：
+                </p>
+
+                <div class="hobby-item">
+                    <h3>🎧 音樂與追星狂熱</h3>
+                    <p>
+                        身為重度 K-Pop 聽眾，日常歌單裡絕對少不了 (G)I-DLE、aespa、LE SSERAFIM 和 QWER。我極度享受演唱會現場的熱血氣氛，不僅曾親自到台北小巨蛋感受過 (G)I-DLE 世界巡演的魅力，更曾熱血衝擊台北大巨蛋，再次體驗她們無與倫比的舞台震撼！旁邊的照片牆裡，就有我最珍視的偶像身影。
+                    </p>
+                </div>
+
+                <div class="hobby-item">
+                    <h3>🎮 虛擬遊戲時光</h3>
+                    <p>
+                        經常在《VALORANT》與《傳說對決》裡和朋友享受雙排的樂趣。偶爾也會回到《Minecraft》的世界裡發揮創意，或是到 Steam 上挖掘充滿驚喜的單機遊戲。
+                    </p>
+                </div>
+
+                <div class="hobby-item">
+                    <h3>📺 豐富的精神食糧</h3>
+                    <p>
+                        放鬆時最喜歡追動漫（例如神作《進擊的巨人》），同時也是各大熱門陸劇與韓劇的忠實觀眾，享受在不同故事中穿梭的樂趣。
+                    </p>
+                </div>
+
+                <div class="hobby-item">
+                    <h3>📖 默默堅持的日常</h3>
+                    <p>
+                        每天都會留一點時間給自己，維持著 Duolingo 的外語學習打卡，偶爾也會在網路上找些電子書來閱讀，享受安靜的充電時光。
+                    </p>
+                </div>
+
+                <p style="color: var(--accent); margin-top: 2.5rem; font-weight: 600; font-size: 1.15rem; text-align: center;">
+                    很高興認識你，歡迎在這個小宇宙裡隨意逛逛！✨
+                </p>
+            </div>
+        </div>
+
+        <!-- 右側：照片畫廊區塊 -->
+        <div class="image-section">
+            <!-- 發光背景裝飾 -->
+            <div class="glow"></div>
+
+            <div class="gallery-item">
+                <img src="415057155_922827382542168_8413563504050130508_n.jpg" alt="Photo 1">
+            </div>
+            <div class="gallery-item">
+                <img src="IMG_0317.JPG" alt="Photo 2">
+            </div>
+            <div class="gallery-item">
+                <img src="ACTT9382.JPEG" alt="Photo 3">
+            </div>
+            <div class="gallery-item">
+                <img src="雨琦_profile.jpeg" alt="Photo 4">
+            </div>
+            <div class="gallery-item">
+                <img src="IMG_1004.JPG" alt="Photo 5">
+            </div>
+            <div class="gallery-item">
+                <img src="IMG_1115.JPG" alt="Photo 6">
+            </div>
+            <div class="gallery-item">
+                <img src="IMG_1463.JPG" alt="Photo 7">
+            </div>
+        </div>
+    </div>
+
+    <!-- 技術領域與技能區塊 -->
+    <div class="skills-section details-card">
+        <h2>💻 技術領域與專業技能</h2>
+        <p>探索我在資工系學習與應用的核心技術棧</p>
+        <div class="skills-grid">
+            <div class="skill-card" style="--accent-color: #38bdf8;">
+                <div class="skill-icon">📘</div>
+                <h3>C / C++</h3>
+                <p>演算法開發、資料結構與底層程式設計基礎。</p>
+            </div>
+            <div class="skill-card" style="--accent-color: #f59e0b;">
+                <div class="skill-icon">🐍</div>
+                <h3>Python</h3>
+                <p>資料處理、自動化腳本撰寫與人工智慧學術應用。</p>
+            </div>
+            <div class="skill-card" style="--accent-color: #f43f5e;">
+                <div class="skill-icon">🌐</div>
+                <h3>Web Design</h3>
+                <p>極致的前端網頁設計，掌握 HTML5 / CSS3 / ES6+ JavaScript。</p>
+            </div>
+            <div class="skill-card" style="--accent-color: #10b981;">
+                <div class="skill-icon">🐚</div>
+                <h3>UNIX / Linux</h3>
+                <p>熟悉指令列操作、Shell 腳本編寫與系統環境配置。</p>
+            </div>
+            <div class="skill-card" style="--accent-color: #8b5cf6;">
+                <div class="skill-icon">🐙</div>
+                <h3>Git / GitHub</h3>
+                <p>日常開發的版本控制、專案管理與敏捷協作流程。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 拼圖遊戲區塊 -->
+    <div class="puzzle-section details-card">
+        <h2>🎮 拼圖小遊戲</h2>
+        <p>點擊兩個方塊即可互換位置，拼出完整的照片吧！</p>
+        
+        <div class="puzzle-controls">
+            <label for="grid-size">選擇難度：</label>
+            <select id="grid-size">
+                <option value="3">簡單 (3x3)</option>
+                <option value="4" selected>中等 (4x4)</option>
+                <option value="5">困難 (5x5)</option>
+                <option value="6">極限 (6x6)</option>
+            </select>
+            <button id="puzzle-hint-btn" class="magnetic" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; outline: none; margin-left: 0.5rem;">數字提示: 關</button>
+            <button id="puzzle-ref-btn" class="magnetic" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; outline: none; margin-left: 0.5rem;">對照原圖 🔍</button>
+        </div>
+
+        <div id="puzzle-board"></div>
+        <button id="shuffle-btn" class="magnetic">重新洗牌</button>
+    </div>
+
+    <!-- Floating Reference Preview -->
+    <div id="puzzle-reference-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(10px); z-index: 100000; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <div style="background: var(--glass-bg); border: 2px solid var(--glass-border); padding: 1.5rem; border-radius: 16px; position: relative; max-width: 90%; max-height: 80%; display: flex; flex-direction: column; align-items: center; box-shadow: 0 20px 40px rgba(0,0,0,0.6);">
+            <button id="puzzle-ref-close" style="position: absolute; top: 0.8rem; right: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: var(--text-primary); font-size: 1rem; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">✕</button>
+            <h4 style="color: var(--accent); margin-bottom: 1rem; font-size: 1.1rem; font-weight: 600;">對照原圖 📷</h4>
+            <img src="IMG_1463.JPG" style="max-width: 100%; max-height: 60vh; border-radius: 8px; border: 1px solid var(--glass-border);" alt="Reference">
+        </div>
+    </div>
+
+    <!-- 💬 宇宙悄悄話留言板 -->
+    <div class="guestbook-section details-card">
+        <h2>💬 宇宙悄悄話留言板</h2>
+        <p>在這裡留下一顆屬於你的宇宙塵埃，它將永遠漂浮在我的小宇宙中 ✨</p>
+        
+        <form id="guestbook-form" class="guestbook-form">
+            <div class="input-group">
+                <input type="text" id="visitor-name" placeholder="你的太空署名..." required autocomplete="off">
+                <button type="submit" class="submit-btn magnetic">發送悄悄話 🚀</button>
+            </div>
+            <!-- Planet Avatar Picker -->
+            <div class="planet-picker-label" style="text-align: left; font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem; margin-bottom: 0.3rem;">選擇你的星球分身：</div>
+            <div class="planet-picker" id="planet-picker" style="display: flex; gap: 0.8rem; margin-bottom: 0.8rem; align-items: center; justify-content: flex-start;">
+                <!-- Dynamically render planetary choices in JS -->
+            </div>
+            <textarea id="visitor-msg" placeholder="輸入你想對我說的悄悄話..." required></textarea>
+        </form>
+
+        <!-- 留言列表展示區 -->
+        <div id="messages-list" class="messages-list">
+            <!-- 留言內容將由 JavaScript 動態渲染 -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // ==========================================
+            // 🔊 Web Audio API 聲音合成器引擎
+            // ==========================================
+            const SynthSFX = {
+                audioCtx: null,
+                muted: true, // 預設靜音
+
+                init() {
+                    if (this.audioCtx) return;
+                    this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                },
+
+                play(type) {
+                    if (this.muted) return;
+                    this.init();
+                    if (!this.audioCtx) return;
+                    if (this.audioCtx.state === 'suspended') {
+                        this.audioCtx.resume();
+                    }
+
+                    const now = this.audioCtx.currentTime;
+                    const osc = this.audioCtx.createOscillator();
+                    const gain = this.audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(this.audioCtx.destination);
+
+                    if (type === 'hover') {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(1000, now);
+                        osc.frequency.exponentialRampToValueAtTime(1400, now + 0.06);
+                        gain.gain.setValueAtTime(0.012, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                        osc.start(now);
+                        osc.stop(now + 0.06);
+                    } else if (type === 'click') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(550, now);
+                        osc.frequency.exponentialRampToValueAtTime(120, now + 0.04);
+                        gain.gain.setValueAtTime(0.035, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                        osc.start(now);
+                        osc.stop(now + 0.04);
+                    } else if (type === 'success') {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(450, now);
+                        osc.frequency.exponentialRampToValueAtTime(1100, now + 0.28);
+                        gain.gain.setValueAtTime(0.05, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                        osc.start(now);
+                        osc.stop(now + 0.28);
+                    } else if (type === 'victory') {
+                        const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+                        notes.forEach((freq, idx) => {
+                            const noteOsc = this.audioCtx.createOscillator();
+                            const noteGain = this.audioCtx.createGain();
+                            noteOsc.connect(noteGain);
+                            noteGain.connect(this.audioCtx.destination);
+                            
+                            noteOsc.type = 'triangle';
+                            noteOsc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                            noteGain.gain.setValueAtTime(0, now + idx * 0.08);
+                            noteGain.gain.linearRampToValueAtTime(0.035, now + idx * 0.08 + 0.02);
+                            noteGain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.2);
+                            
+                            noteOsc.start(now + idx * 0.08);
+                            noteOsc.stop(now + idx * 0.08 + 0.22);
+                        });
+                    }
+                }
+            };
+
+            // 靜音切換按鈕綁定
+            const soundToggleBtn = document.getElementById("sound-toggle");
+            soundToggleBtn.addEventListener("click", () => {
+                SynthSFX.muted = !SynthSFX.muted;
+                soundToggleBtn.textContent = SynthSFX.muted ? "🔇" : "🔊";
+                if (!SynthSFX.muted) {
+                    SynthSFX.init();
+                    SynthSFX.play('success');
+                }
+            });
+
+            // ==========================================
+            // 🎮 拼圖遊戲邏輯
+            // ==========================================
+            const board = document.getElementById("puzzle-board");
+            const shuffleBtn = document.getElementById("shuffle-btn");
+            const sizeSelect = document.getElementById("grid-size");
+            const hintBtn = document.getElementById("puzzle-hint-btn");
+            const refBtn = document.getElementById("puzzle-ref-btn");
+            const refOverlay = document.getElementById("puzzle-reference-overlay");
+            const refClose = document.getElementById("puzzle-ref-close");
+
+            let size = parseInt(sizeSelect.value);
+            let boardState = [];
+            let selectedIdx = null;
+            let isShuffling = false;
+            let showNumbers = false;
+
+            // 讀取圖片以獲取真實比例
+            const puzzleImg = new Image();
+            puzzleImg.src = 'IMG_1463.JPG';
+
+            let boardWidth = 300;
+            let boardHeight = 300;
+            let tileWidth = 100;
+            let tileHeight = 100;
+
+            puzzleImg.onload = () => {
+                const maxBoardWidth = Math.min(window.innerWidth - 80, 400);
+                const ratio = puzzleImg.naturalHeight / puzzleImg.naturalWidth;
+                boardWidth = maxBoardWidth;
+                boardHeight = maxBoardWidth * ratio;
+                initGame();
+            };
+
+            function initGame() {
+                size = parseInt(sizeSelect.value);
+                const totalTiles = size * size;
+                boardState = Array.from({ length: totalTiles }, (_, i) => i);
+                selectedIdx = null;
+
+                tileWidth = boardWidth / size;
+                tileHeight = boardHeight / size;
+
+                board.style.gridTemplateColumns = `repeat(${size}, ${tileWidth}px)`;
+                board.style.gridTemplateRows = `repeat(${size}, ${tileHeight}px)`;
+
+                renderBoard();
+                shuffle();
+            }
+
+            function renderBoard() {
+                board.innerHTML = "";
+                boardState.forEach((val, i) => {
+                    const tile = document.createElement("div");
+                    tile.classList.add("puzzle-tile");
+                    tile.style.position = "relative";
+
+                    if (i === selectedIdx) {
+                        tile.classList.add("selected");
+                    }
+
+                    const row = Math.floor(val / size);
+                    const col = val % size;
+
+                    tile.style.width = `${tileWidth}px`;
+                    tile.style.height = `${tileHeight}px`;
+                    tile.style.backgroundSize = `${boardWidth}px ${boardHeight}px`;
+                    tile.style.backgroundPosition = `-${col * tileWidth}px -${row * tileHeight}px`;
+
+                    if (showNumbers) {
+                        const num = document.createElement("span");
+                        num.textContent = val + 1;
+                        num.style.position = "absolute";
+                        num.style.top = "4px";
+                        num.style.left = "4px";
+                        num.style.background = "rgba(15, 23, 42, 0.75)";
+                        num.style.border = "1px solid var(--glass-border)";
+                        num.style.color = "var(--accent)";
+                        num.style.fontSize = "0.72rem";
+                        num.style.fontWeight = "bold";
+                        num.style.padding = "2px 5px";
+                        num.style.borderRadius = "4px";
+                        num.style.pointerEvents = "none";
+                        tile.appendChild(num);
+                    }
+
+                    tile.addEventListener("click", () => moveTile(i));
+                    
+                    // Bind synthesized hover sound
+                    tile.addEventListener("mouseenter", () => {
+                        SynthSFX.play('hover');
+                    });
+
+                    board.appendChild(tile);
+                });
+            }
+
+            function moveTile(i) {
+                if (isShuffling) return;
+
+                if (selectedIdx === null) {
+                    selectedIdx = i;
+                    renderBoard();
+                } else {
+                    if (selectedIdx === i) {
+                        selectedIdx = null;
+                        renderBoard();
+                    } else {
+                        [boardState[i], boardState[selectedIdx]] = [boardState[selectedIdx], boardState[i]];
+                        selectedIdx = null;
+                        renderBoard();
+                        SynthSFX.play('click');
+
+                        if (checkWin()) {
+                            SynthSFX.play('victory');
+                            const boardRect = board.getBoundingClientRect();
+                            triggerStardustBlast(boardRect.left + boardRect.width/2, boardRect.top + boardRect.height/2);
+                            setTimeout(() => alert("太棒了！你完成了拼圖！🎉 完美解鎖星際軌跡！"), 300);
+                        }
+                    }
+                }
+            }
+
+            function checkWin() {
+                return boardState.every((val, index) => val === index);
+            }
+
+            function shuffle() {
+                isShuffling = true;
+                selectedIdx = null;
+                for (let k = boardState.length - 1; k > 0; k--) {
+                    const j = Math.floor(Math.random() * (k + 1));
+                    [boardState[k], boardState[j]] = [boardState[j], boardState[k]];
+                }
+                renderBoard();
+                isShuffling = false;
+            }
+
+            shuffleBtn.addEventListener("click", () => {
+                shuffle();
+                SynthSFX.play('success');
+            });
+            
+            sizeSelect.addEventListener("change", () => {
+                initGame();
+                SynthSFX.play('click');
+            });
+
+            hintBtn.addEventListener("click", () => {
+                showNumbers = !showNumbers;
+                hintBtn.textContent = showNumbers ? "數字提示: 開" : "數字提示: 關";
+                renderBoard();
+                SynthSFX.play('click');
+            });
+
+            refBtn.addEventListener("click", () => {
+                refOverlay.style.display = "flex";
+                setTimeout(() => refOverlay.style.opacity = 1, 10);
+                SynthSFX.play('success');
+            });
+
+            refClose.addEventListener("click", () => {
+                refOverlay.style.opacity = 0;
+                setTimeout(() => refOverlay.style.display = "none", 300);
+                SynthSFX.play('click');
+            });
+
+            refOverlay.addEventListener("click", (e) => {
+                if (e.target === refOverlay) {
+                    refClose.click();
+                }
+            });
+
+            // ==========================================
+            // ✨ 宇宙星空背景動態粒子效果
+            // ==========================================
+            const canvas = document.getElementById("starfield");
+            const ctx = canvas.getContext("2d");
+
+            let stars = [];
+            const starCount = 100;
+            let mouseX = 0;
+            let mouseY = 0;
+
+            let isWarpSpeed = false;
+            let warpFactor = 1;
+            let isMatrixActive = false;
+            let matrixColumns = [];
+            const katakana = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const fontSize = 16;
+
+            function initMatrix() {
+                const cols = Math.floor(canvas.width / fontSize) + 1;
+                matrixColumns = Array(cols).fill(0).map(() => Math.random() * -100);
+            }
+
+            function drawMatrix() {
+                ctx.save();
+                ctx.fillStyle = document.body.classList.contains("theme-cyber") ? 'rgba(22, 8, 40, 0.18)' : 'rgba(15, 23, 42, 0.18)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.font = fontSize + 'px monospace';
+                const isCyber = document.body.classList.contains("theme-cyber");
+                const accentColor = isCyber ? '#f43f5e' : '#22c55e';
+
+                matrixColumns.forEach((y, index) => {
+                    const char = katakana[Math.floor(Math.random() * katakana.length)];
+                    const x = index * fontSize;
+
+                    ctx.fillStyle = accentColor;
+                    ctx.shadowColor = accentColor;
+                    ctx.shadowBlur = 6;
+                    ctx.fillText(char, x, y * fontSize);
+                    ctx.shadowBlur = 0;
+
+                    if (Math.random() > 0.98) {
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillText(char, x, y * fontSize);
+                    }
+
+                    matrixColumns[index]++;
+                    if (y * fontSize > canvas.height && Math.random() > 0.975) {
+                        matrixColumns[index] = 0;
+                    }
+                });
+                ctx.restore();
+            }
+
+            let guestbookParticles = [];
+
+            class GuestbookParticle {
+                constructor(x, y, color) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = Math.random() * 5 + 2;
+                    this.alpha = 1;
+                    this.decay = Math.random() * 0.015 + 0.01;
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = Math.random() * 4 + 2;
+                    this.speedX = Math.cos(angle) * velocity;
+                    this.speedY = Math.sin(angle) * velocity - 1;
+                    this.color = color;
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.alpha -= this.decay;
+                    this.size *= 0.96;
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = this.alpha;
+                    ctx.fillStyle = this.color;
+                    ctx.shadowColor = this.color;
+                    ctx.shadowBlur = 10;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            function triggerStardustBlast(x, y) {
+                const isCyber = document.body.classList.contains("theme-cyber");
+                const color = isCyber ? '#f43f5e' : '#38bdf8';
+                for (let i = 0; i < 40; i++) {
+                    guestbookParticles.push(new GuestbookParticle(x, y, color));
+                }
+            }
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                initStars();
+            }
+
+            class Star {
+                constructor() {
+                    this.reset();
+                }
+
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.prevX = this.x;
+                    this.prevY = this.y;
+                    this.size = Math.random() * 1.8 + 0.2;
+                    this.alpha = Math.random() * 0.8 + 0.2;
+                    this.speed = Math.random() * 0.05 + 0.01;
+                    this.dx = (Math.random() - 0.5) * 0.2;
+                    this.dy = Math.random() * 0.1 + 0.05;
+                }
+
+                update() {
+                    this.prevX = this.x;
+                    this.prevY = this.y;
+
+                    this.y -= this.dy * warpFactor;
+                    this.x += this.dx * warpFactor;
+
+                    if (warpFactor === 1) {
+                        const distToMouseX = mouseX - this.x;
+                        const distToMouseY = mouseY - this.y;
+                        const dist = Math.sqrt(distToMouseX * distToMouseX + distToMouseY * distToMouseY);
+                        if (dist < 180) {
+                            this.x += distToMouseX * 0.002;
+                            this.y += distToMouseY * 0.002;
+                        }
+                    }
+
+                    if (this.y < 0 || this.y > canvas.height || this.x < 0 || this.x > canvas.width) {
+                        this.reset();
+                        if (warpFactor > 1) {
+                            this.y = canvas.height;
+                        }
+                    }
+
+                    this.alpha += this.speed;
+                    if (this.alpha > 1 || this.alpha < 0.2) {
+                        this.speed = -this.speed;
+                    }
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = this.alpha;
+                    const accentColor = getComputedStyle(document.body).getPropertyValue('--star-color').trim() || "#38bdf8";
+                    ctx.fillStyle = accentColor;
+                    ctx.strokeStyle = accentColor;
+
+                    if (warpFactor > 1.5) {
+                        ctx.lineWidth = this.size;
+                        ctx.beginPath();
+                        ctx.moveTo(this.prevX, this.prevY);
+                        ctx.lineTo(this.x, this.y);
+                        ctx.stroke();
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+            }
+
+            let trailParticles = [];
+
+            class TrailParticle {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = Math.random() * 3 + 1;
+                    this.alpha = 1;
+                    this.decay = Math.random() * 0.02 + 0.015;
+                    this.speedX = (Math.random() - 0.5) * 1.2;
+                    this.speedY = (Math.random() - 0.5) * 1.2 - 0.2;
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.alpha -= this.decay;
+                    this.size *= 0.95;
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = this.alpha;
+                    ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--star-color').trim() || "#38bdf8";
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            function initStars() {
+                stars = [];
+                for (let i = 0; i < starCount; i++) {
+                    stars.push(new Star());
+                }
+            }
+
+            function animateStars() {
+                if (isMatrixActive) {
+                    drawMatrix();
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    if (isWarpSpeed) {
+                        warpFactor += (20 - warpFactor) * 0.05;
+                    } else {
+                        warpFactor += (1 - warpFactor) * 0.08;
+                    }
+
+                    stars.forEach(star => {
+                        star.update();
+                        star.draw();
+                    });
+                }
+
+                for (let i = trailParticles.length - 1; i >= 0; i--) {
+                    const particle = trailParticles[i];
+                    particle.update();
+                    particle.draw();
+                    if (particle.alpha <= 0) {
+                        trailParticles.splice(i, 1);
+                    }
+                }
+
+                for (let i = guestbookParticles.length - 1; i >= 0; i--) {
+                    const p = guestbookParticles[i];
+                    p.update();
+                    p.draw();
+                    if (p.alpha <= 0) {
+                        guestbookParticles.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animateStars);
+            }
+
+            let lastMouseX = 0;
+            let lastMouseY = 0;
+
+            window.addEventListener("resize", resizeCanvas);
+            window.addEventListener("mousemove", (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+
+                const distMoved = Math.sqrt((mouseX - lastMouseX)**2 + (mouseY - lastMouseY)**2);
+                if (distMoved > 3) {
+                    if (!('ontouchstart' in window)) {
+                        trailParticles.push(new TrailParticle(mouseX, mouseY));
+                    }
+                    lastMouseX = mouseX;
+                    lastMouseY = mouseY;
+                }
+            });
+
+            resizeCanvas();
+            animateStars();
+
+            // ==========================================
+            // 🎵 K-Pop 懸浮音樂播放器邏輯
+            // ==========================================
+            const tracks = [
+                { title: "Fate (命運)", artist: "(G)I-DLE", art: "雨琦_profile.jpeg", src: "Fate.mp3" },
+                { title: "Supernova", artist: "aespa", art: "IMG_1463.JPG", src: "Supernova.mp3" },
+                { title: "Discord", artist: "QWER", art: "IMG_0317.JPG", src: "Discord.mp3" }
+            ];
+
+            let trackIdx = 0;
+            const audio = document.getElementById("main-audio");
+            const playBtn = document.getElementById("play-btn");
+            const prevBtn = document.getElementById("prev-btn");
+            const nextBtn = document.getElementById("next-btn");
+            const trackArt = document.getElementById("track-art");
+            const trackTitle = document.getElementById("track-title");
+            const trackArtist = document.getElementById("track-artist");
+            const equalizer = document.querySelector(".equalizer");
+
+            let audioCtxVisualizer = null;
+            let analyserVisualizer = null;
+            let sourceVisualizer = null;
+            let visualizerInitialized = false;
+
+            function initVisualizer() {
+                if (visualizerInitialized) return;
+                try {
+                    if (window.location.protocol === 'file:') {
+                        throw new Error("本地檔案模式下自動繞過 AudioContext 頻譜分析，防止瀏覽器 CORS 沙盒防護靜音。");
+                    }
+                    const canvasVis = document.getElementById("visualizer-canvas");
+                    const ctxVis = canvasVis.getContext("2d");
+                    const eqNode = document.querySelector(".equalizer");
+
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtxVisualizer = new AudioContextClass();
+                    
+                    analyserVisualizer = audioCtxVisualizer.createAnalyser();
+                    analyserVisualizer.fftSize = 64;
+                    const bufferLength = analyserVisualizer.frequencyBinCount;
+                    const dataArray = new Uint8Array(bufferLength);
+
+                    sourceVisualizer = audioCtxVisualizer.createMediaElementSource(audio);
+                    sourceVisualizer.connect(analyserVisualizer);
+                    analyserVisualizer.connect(audioCtxVisualizer.destination);
+
+                    canvasVis.style.display = "block";
+                    eqNode.style.display = "none";
+
+                    function drawVisualizer() {
+                        if (!audio.paused) {
+                            requestAnimationFrame(drawVisualizer);
+                        }
+                        analyserVisualizer.getByteFrequencyData(dataArray);
+
+                        ctxVis.clearRect(0, 0, canvasVis.width, canvasVis.height);
+                        
+                        const barWidth = (canvasVis.width / bufferLength) * 1.5;
+                        let barHeight;
+                        let x = 0;
+
+                        const accentColor = getComputedStyle(document.body).getPropertyValue('--star-color').trim() || "#38bdf8";
+
+                        for(let i = 0; i < bufferLength; i++) {
+                            barHeight = (dataArray[i] / 255) * canvasVis.height * 0.95;
+                            ctxVis.fillStyle = accentColor;
+                            ctxVis.fillRect(x, canvasVis.height - barHeight, barWidth - 1.5, barHeight);
+                            x += barWidth;
+                        }
+                    }
+
+                    audio.addEventListener("play", () => {
+                        if (audioCtxVisualizer.state === 'suspended') {
+                            audioCtxVisualizer.resume();
+                        }
+                        drawVisualizer();
+                    });
+
+                    visualizerInitialized = true;
+                } catch(err) {
+                    console.warn("AudioContext spectrum visualizer blocked/failed. Using standard equalizer fallback.", err);
+                    document.getElementById("visualizer-canvas").style.display = "none";
+                    document.querySelector(".equalizer").style.display = "flex";
+                }
+            }
+
+            function loadTrack(idx) {
+                const track = tracks[idx];
+                trackTitle.textContent = track.title;
+                trackArtist.textContent = track.artist;
+                trackArt.src = track.art;
+                audio.src = track.src;
+            }
+
+            function playTrack() {
+                initVisualizer();
+                if (audioCtxVisualizer && audioCtxVisualizer.state === 'suspended') {
+                    audioCtxVisualizer.resume();
+                }
+                audio.play().then(() => {
+                    playBtn.textContent = "⏸";
+                    trackArt.style.animationPlayState = "running";
+                    equalizer.classList.add("playing");
+                }).catch(err => {
+                    console.log("Audio play blocked by browser. User gesture required first.", err);
+                });
+            }
+
+            function pauseTrack() {
+                audio.pause();
+                playBtn.textContent = "▶";
+                trackArt.style.animationPlayState = "paused";
+                equalizer.classList.remove("playing");
+            }
+
+            playBtn.addEventListener("click", () => {
+                const isPlaying = !audio.paused;
+                if (isPlaying) {
+                    pauseTrack();
+                } else {
+                    playTrack();
+                }
+                SynthSFX.play('click');
+            });
+
+            prevBtn.addEventListener("click", () => {
+                trackIdx = (trackIdx - 1 + tracks.length) % tracks.length;
+                loadTrack(trackIdx);
+                playTrack();
+                SynthSFX.play('click');
+            });
+
+            nextBtn.addEventListener("click", () => {
+                trackIdx = (trackIdx + 1) % tracks.length;
+                loadTrack(trackIdx);
+                playTrack();
+                SynthSFX.play('click');
+            });
+
+            loadTrack(trackIdx);
+
+            // ==========================================
+            // 💻 終端機打字歡迎特效與交互式指令 CLI 引擎
+            // ==========================================
+            const introSection = document.querySelector(".intro-section");
+            const terminalText = document.getElementById("terminal-text");
+            
+            const termCard = document.getElementById("terminal-card");
+            const termHistory = document.getElementById("terminal-history");
+            const termActiveLine = document.getElementById("terminal-active-line");
+            const termInputDisplay = document.getElementById("terminal-input-display");
+            const termHiddenInput = document.getElementById("terminal-hidden-input");
+
+            const terminalRawLines = [
+                "system.init_personal_space();",
+                "Loading database: modules.hobbies... OK.",
+                "Initializing: visitor_interface... Success!",
+                "Welcome to my universe 🌌"
+            ];
+
+            const terminalHTMLLines = [
+                '<span class="term-prompt">&gt; </span><span class="term-cmd">system.init_personal_space();</span>',
+                '<span class="term-prompt">&gt; </span><span class="term-info">Loading database: modules.hobbies... </span><span class="term-ok">OK.</span>',
+                '<span class="term-prompt">&gt; </span><span class="term-info">Initializing: visitor_interface... </span><span class="term-ok">Success!</span>',
+                '<span class="term-prompt">&gt; </span><span class="term-accent">Welcome to my universe 🌌</span>'
+            ];
+            
+            let lineIndex = 0;
+            let charIndex = 0;
+            let currentTypedText = "";
+
+            function typeTerminal() {
+                if (lineIndex < terminalRawLines.length) {
+                    if (charIndex === 0) {
+                        currentTypedText += (lineIndex > 0 ? "<br>" : "") + '<span class="term-prompt">&gt; </span>';
+                        terminalText.innerHTML = currentTypedText;
+                    }
+                    
+                    if (charIndex < terminalRawLines[lineIndex].length) {
+                        terminalText.innerHTML = currentTypedText + terminalRawLines[lineIndex].substring(0, charIndex + 1);
+                        charIndex++;
+                        setTimeout(typeTerminal, 20);
+                    } else {
+                        let completedHTML = "";
+                        for (let i = 0; i <= lineIndex; i++) {
+                            completedHTML += (i > 0 ? "<br>" : "") + terminalHTMLLines[i];
+                        }
+                        currentTypedText = completedHTML;
+                        terminalText.innerHTML = currentTypedText;
+                        
+                        lineIndex++;
+                        charIndex = 0;
+                        setTimeout(typeTerminal, 350);
+                    }
+                } else {
+                    const oldCursor = document.querySelector("#terminal-text-wrapper .terminal-cursor");
+                    if (oldCursor) oldCursor.style.display = "none";
+                    
+                    termActiveLine.style.display = "flex";
+                    
+                    setTimeout(() => {
+                        introSection.classList.add("loaded");
+                    }, 150);
+                }
+            }
+
+            setTimeout(typeTerminal, 500);
+
+            // 終端機按鍵與指令解析邏輯
+            termCard.addEventListener("click", () => {
+                if (termActiveLine.style.display !== "none") {
+                    termHiddenInput.focus();
+                }
+            });
+
+            termHiddenInput.addEventListener("input", () => {
+                termInputDisplay.textContent = termHiddenInput.value;
+                SynthSFX.play('click');
+            });
+
+            termHiddenInput.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    const cmdText = termHiddenInput.value.trim();
+                    termHiddenInput.value = "";
+                    termInputDisplay.textContent = "";
+                    executeCommand(cmdText);
+                }
+            });
+
+            function executeCommand(cmdLine) {
+                SynthSFX.play('click');
+                
+                const echo = document.createElement("div");
+                echo.innerHTML = `<span class="term-prompt">&gt; </span><span class="term-cmd">${escapeHtml(cmdLine)}</span>`;
+                termHistory.appendChild(echo);
+
+                if (!cmdLine) {
+                    scrollToBottom();
+                    return;
+                }
+
+                const args = cmdLine.split(/\s+/);
+                const cmd = args[0].toLowerCase();
+
+                const response = document.createElement("div");
+                response.style.marginTop = "4px";
+                response.style.marginBottom = "8px";
+
+                switch(cmd) {
+                    case "help":
+                        response.innerHTML = `
+                            <span class="term-accent">可用的太空指令：</span><br>
+                            - <span class="term-ok">help</span>: 顯示此說明清單<br>
+                            - <span class="term-ok">about</span>: 輸出開發者的宇宙背景資訊<br>
+                            - <span class="term-ok">skills</span>: 渲染精美的 ASCII 技能矩陣圖<br>
+                            - <span class="term-ok">music</span>: 控制播放器 (用法: music play|pause|next|prev)<br>
+                            - <span class="term-ok">theme</span>: 切換主頁視覺主題 (深藍 vs 賽博粉紫)<br>
+                            - <span class="term-ok">warp</span>: 加速 starlight 星球粒子為躍遷光束🚀<br>
+                            - <span class="term-ok">matrix</span>: 開啟經典綠色駭客代碼雨🌌<br>
+                            - <span class="term-ok">clear</span>: 清理終端機歷程紀錄
+                        `;
+                        break;
+                    case "about":
+                        response.innerHTML = `
+                            顏宏育 🌌 Personal Space Info:<br>
+                            - 就讀學校: 逢甲大學資訊工程學系<br>
+                            - 興趣熱愛: K-Pop 追星大師 ((G)I-DLE, aespa, QWER)<br>
+                            - 精神食糧: 巨人動漫迷、傳說對決雙排玩家、Minecraft 建造師<br>
+                            - 精言佳句: <span class="term-accent">"默默堅持的日常"</span> (維持著 Duolingo 的外語打卡學習)
+                        `;
+                        break;
+                    case "skills":
+                        response.innerHTML = `
+                            <span class="term-accent">--- 顏宏育 技能矩陣評分 ---</span><br>
+                            C / C++       [████████████████░░░] 80% (基礎紮實)<br>
+                            Python        [██████████████░░░░░] 70% (智能應用)<br>
+                            Web Design    [██████████████████░] 90% (Awwwards 奢華級)<br>
+                            UNIX / Linux  [██████████████░░░░░] 70% (系統操作)<br>
+                            Git / GitHub  [████████████████░░░] 80% (協同開發)
+                        `;
+                        break;
+                    case "music":
+                        const action = args[1] ? args[1].toLowerCase() : "";
+                        if (action === "play") {
+                            playTrack();
+                            response.innerHTML = '<span class="term-ok">正在播放 K-Pop 太空旋律... 🎶</span>';
+                        } else if (action === "pause") {
+                            pauseTrack();
+                            response.innerHTML = '<span class="term-info">音樂播放器已暫停 ⏸</span>';
+                        } else if (action === "next") {
+                            nextBtn.click();
+                            response.innerHTML = `<span class="term-ok">已切換至下一首：${tracks[trackIdx].title} ⏭</span>`;
+                        } else if (action === "prev") {
+                            prevBtn.click();
+                            response.innerHTML = `<span class="term-ok">已切換至上一首：${tracks[trackIdx].title} ⏮</span>`;
+                        } else {
+                            response.innerHTML = '<span class="term-warn">無效的音樂參數！用法: music [play|pause|next|prev]</span>';
+                        }
+                        break;
+                    case "theme":
+                        themeToggleBtn.click();
+                        response.innerHTML = `<span class="term-ok">背景宇宙已重構切換！🌌</span>`;
+                        break;
+                    case "warp":
+                        isWarpSpeed = !isWarpSpeed;
+                        response.innerHTML = isWarpSpeed ? 
+                            '<span class="term-ok">躍遷引擎啟動！🚀 正在發動 Warp-Speed 粒子躍遷！</span>' : 
+                            '<span class="term-info">引擎減速，已安全退回星際巡航速度 🛰️</span>';
+                        break;
+                    case "matrix":
+                        isMatrixActive = !isMatrixActive;
+                        if (isMatrixActive) {
+                            initMatrix();
+                            response.innerHTML = '<span class="term-ok">Matrix rain activated. 進入賽博數位雨代碼空間... 🌐</span>';
+                        } else {
+                            response.innerHTML = '<span class="term-info">數位雨關閉，重新加載星際軌道... 🌌</span>';
+                        }
+                        break;
+                    case "clear":
+                        termHistory.innerHTML = "";
+                        scrollToBottom();
+                        return;
+                    default:
+                        response.innerHTML = `<span class="term-warn">bash: 指令未找到: '${escapeHtml(cmd)}'。輸入 'help' 獲取太空間輔助指令！</span>`;
+                }
+
+                termHistory.appendChild(response);
+                scrollToBottom();
+            }
+
+            function scrollToBottom() {
+                const list = termHistory.parentElement;
+                list.scrollTop = list.scrollHeight;
+            }
+
+            // ==========================================
+            // 🎨 雙主題切換邏輯 (深藍星空 vs 賽博粉紫)
+            // ==========================================
+            const themeToggleBtn = document.getElementById("theme-toggle");
+
+            themeToggleBtn.addEventListener("click", () => {
+                const isCyber = document.body.classList.toggle("theme-cyber");
+                themeToggleBtn.textContent = isCyber ? "🪐" : "🌌";
+                resizeCanvas();
+                SynthSFX.play('success');
+            });
+
+            // ==========================================
+            // 🖱️ Awwwards 慣性滑鼠遊標追蹤器
+            // ==========================================
+            const cursorOuter = document.getElementById("custom-cursor");
+            const cursorInner = document.getElementById("custom-cursor-dot");
+
+            let outerX = 0, outerY = 0;
+            let innerX = 0, innerY = 0;
+
+            function renderCursor() {
+                outerX += (mouseX - outerX) * 0.12;
+                outerY += (mouseY - outerY) * 0.12;
+
+                innerX += (mouseX - innerX) * 0.35;
+                innerY += (mouseY - innerY) * 0.35;
+
+                cursorOuter.style.left = `${outerX}px`;
+                cursorOuter.style.top = `${outerY}px`;
+                
+                cursorInner.style.left = `${innerX}px`;
+                cursorInner.style.top = `${innerY}px`;
+
+                requestAnimationFrame(renderCursor);
+            }
+            requestAnimationFrame(renderCursor);
+
+            // 當滑鼠移動到互動元素上時，游標產生擴散反饋
+            const hoverTargets = document.querySelectorAll("a, button, select, input, .puzzle-tile, .gallery-item, .skill-card, .details-card, .hobby-item, .planet-picker-item");
+            hoverTargets.forEach(target => {
+                target.addEventListener("mouseenter", () => {
+                    document.body.classList.add("cursor-hover");
+                    SynthSFX.play('hover');
+                });
+                target.addEventListener("mouseleave", () => {
+                    document.body.classList.remove("cursor-hover");
+                });
+            });
+
+            if ('ontouchstart' in window) {
+                cursorOuter.style.display = "none";
+                cursorInner.style.display = "none";
+            }
+
+            // ==========================================
+            // 📈 Awwwards 滾動進度條邏輯
+            // ==========================================
+            const progressBar = document.getElementById("scroll-progress");
+            window.addEventListener("scroll", () => {
+                const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+                if (totalScroll > 0) {
+                    const scrollPercent = (window.scrollY / totalScroll) * 100;
+                    progressBar.style.width = `${scrollPercent}%`;
+                }
+            });
+
+            // ==========================================
+            // 🪐 頂級 3D 卡片空間滑鼠傾斜 (Tilt) 特效
+            // ==========================================
+            const tiltCards = document.querySelectorAll(".skill-card, .gallery-item, .details-card, .puzzle-section");
+            
+            tiltCards.forEach(card => {
+                card.addEventListener("mousemove", (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const deltaX = x - centerX;
+                    const deltaY = y - centerY;
+                    
+                    const rotateX = (deltaY / centerY) * -8;
+                    const rotateY = (deltaX / centerX) * 8;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+                
+                card.addEventListener("mouseleave", () => {
+                    card.style.transition = "transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)";
+                    card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+                });
+                
+                card.addEventListener("mouseenter", () => {
+                    card.style.transition = "none";
+                });
+            });
+
+            // ==========================================
+            // 🧲 Awwwards 磁吸力物理按鈕特效
+            // ==========================================
+            const magneticElements = document.querySelectorAll(".magnetic");
+            
+            magneticElements.forEach(el => {
+                el.addEventListener("mousemove", (e) => {
+                    const rect = el.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+                    
+                    const deltaX = e.clientX - centerX;
+                    const deltaY = e.clientY - centerY;
+                    
+                    const pullX = deltaX * 0.35;
+                    const pullY = deltaY * 0.35;
+                    
+                    el.style.transform = `translate(${pullX}px, ${pullY}px) scale(1.05)`;
+                    
+                    outerX += (centerX - outerX) * 0.25;
+                    outerY += (centerY - outerY) * 0.25;
+                    
+                    cursorOuter.style.width = "52px";
+                    cursorOuter.style.height = "52px";
+                });
+                
+                el.addEventListener("mouseleave", () => {
+                    el.style.transition = "transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)";
+                    el.style.transform = "translate(0px, 0px) scale(1)";
+                    
+                    cursorOuter.style.width = "40px";
+                    cursorOuter.style.height = "40px";
+                });
+                
+                el.addEventListener("mouseenter", () => {
+                    el.style.transition = "none";
+                });
+            });
+
+            // ==========================================
+            // 💬 宇宙悄悄話留言板邏輯 (LocalStorage + Planetary Picker)
+            // ==========================================
+            const guestbookForm = document.getElementById("guestbook-form");
+            const visitorNameInput = document.getElementById("visitor-name");
+            const visitorMsgInput = document.getElementById("visitor-msg");
+            const messagesList = document.getElementById("messages-list");
+            const planetPicker = document.getElementById("planet-picker");
+
+            const planetGradients = [
+                "linear-gradient(135deg, #f43f5e 0%, #fda4af 100%)",
+                "linear-gradient(135deg, #3b82f6 0%, #93c5fd 100%)",
+                "linear-gradient(135deg, #eab308 0%, #fef08a 100%)",
+                "linear-gradient(135deg, #10b981 0%, #6ee7b7 100%)",
+                "linear-gradient(135deg, #8b5cf6 0%, #c4b5fd 100%)",
+                "linear-gradient(135deg, #f97316 0%, #fdba74 100%)",
+                "linear-gradient(135deg, #06b6d4 0%, #67e8f9 100%)",
+                "linear-gradient(135deg, #ec4899 0%, #fbcfe8 100%)"
+            ];
+
+            let selectedPlanetGradient = planetGradients[0];
+
+            function initPlanetPicker() {
+                planetPicker.innerHTML = "";
+                planetGradients.forEach((gradient, idx) => {
+                    const item = document.createElement("div");
+                    item.classList.add("planet-picker-item");
+                    if (idx === 0) item.classList.add("selected");
+                    item.style.background = gradient;
+                    item.title = `星球分身 ${idx + 1}`;
+                    
+                    item.addEventListener("click", () => {
+                        document.querySelectorAll(".planet-picker-item").forEach(el => el.classList.remove("selected"));
+                        item.classList.add("selected");
+                        selectedPlanetGradient = gradient;
+                        SynthSFX.play('click');
+                    });
+                    planetPicker.appendChild(item);
+                });
+            }
+            initPlanetPicker();
+
+            function renderMessages() {
+                const storedMsgs = JSON.parse(localStorage.getItem("cosmic_messages")) || [];
+                messagesList.innerHTML = "";
+
+                if (storedMsgs.length === 0) {
+                    messagesList.innerHTML = '<p style="color: var(--text-secondary); text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">目前太空中空無一人，快留下第一顆星砂悄悄話吧！🌌</p>';
+                    return;
+                }
+
+                storedMsgs.slice().reverse().forEach(msg => {
+                    const bubble = document.createElement("div");
+                    bubble.classList.add("message-bubble");
+                    
+                    const timeString = new Date(msg.timestamp).toLocaleString("zh-TW", {
+                        month: "numeric",
+                        day: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    });
+
+                    bubble.innerHTML = `
+                        <div class="planet-avatar" style="--planet-gradient: ${msg.avatar}"></div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="visitor-name-tag">${escapeHtml(msg.name)}</span>
+                                <span class="msg-time">${timeString}</span>
+                            </div>
+                            <p class="msg-text">${escapeHtml(msg.message)}</p>
+                        </div>
+                    `;
+                    messagesList.appendChild(bubble);
+                });
+            }
+
+            function escapeHtml(str) {
+                return str
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            guestbookForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                
+                const name = visitorNameInput.value.trim();
+                const message = visitorMsgInput.value.trim();
+                
+                if (!name || !message) return;
+
+                const newMsg = {
+                    name: name,
+                    message: message,
+                    timestamp: new Date().getTime(),
+                    avatar: selectedPlanetGradient
+                };
+
+                const storedMsgs = JSON.parse(localStorage.getItem("cosmic_messages")) || [];
+                storedMsgs.push(newMsg);
+                localStorage.setItem("cosmic_messages", JSON.stringify(storedMsgs));
+
+                triggerStardustBlast(e.clientX, e.clientY);
+                SynthSFX.play('success');
+
+                visitorNameInput.value = "";
+                visitorMsgInput.value = "";
+
+                renderMessages();
+                
+                document.body.classList.add("cursor-hover");
+                setTimeout(() => document.body.classList.remove("cursor-hover"), 300);
+            });
+
+            renderMessages();
+
+            // ==========================================
+            // 📸 Glassmorphic Fullscreen Photo Lightbox
+            // ==========================================
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImg = document.getElementById("lightbox-img");
+            const lightboxTitle = document.getElementById("lightbox-title");
+            const lightboxDesc = document.getElementById("lightbox-desc");
+            const lightboxCloseBtn = document.getElementById("lightbox-close");
+            const lightboxPrevBtn = document.getElementById("lightbox-prev");
+            const lightboxNextBtn = document.getElementById("lightbox-next");
+
+            const photoDetails = {
+                "415057155_922827382542168_8413563504050130508_n.jpg": {
+                    title: "我的冒險回憶 🎒",
+                    desc: "記錄著生活中那些彌足珍貴的歡樂瞬間，每張照片都是一段不可複製的精彩故事。"
+                },
+                "IMG_0317.JPG": {
+                    title: "QWER 狂熱 🎸",
+                    desc: "被譽為重度搖滾與二次元碰撞的完美樂團。她們的《Discord》總能在我寫 Code 的深夜激發無限的靈魂共鳴！"
+                },
+                "ACTT9382.JPEG": {
+                    title: "(G)I-DLE 世界巡迴演唱會 🎤",
+                    desc: "親臨台北小巨蛋的震撼現場！站在台下與數萬人一起吶喊應援，看著她們散發無與倫比的舞台女王魅力，這份熱血無可取代。"
+                },
+                "雨琦_profile.jpeg": {
+                    title: "(G)I-DLE 宋雨琦 🌟",
+                    desc: "我最喜愛的寶藏偶像雨琦！她獨特的煙嗓歌聲、開朗可愛的性格和無懈可擊的舞台張力，是我每天努力學習的滿滿正能量來源。"
+                },
+                "IMG_1004.JPG": {
+                    title: "台北大巨蛋衝擊之旅 🏟️",
+                    desc: "極度熱血衝擊台北大巨蛋！再次親身感受她們燃炸全場的極致舞台魅力，全場大合唱的聲音至今依然在腦海中迴盪。"
+                },
+                "IMG_1115.JPG": {
+                    title: "aespa 宇宙的閃耀微光 ✨",
+                    desc: "獨樹一幟的 AI Cyber 概念女團。她們劃時代的《Supernova》不僅洗腦，精緻的前衛科技美學更深深吸引著我。"
+                },
+                "IMG_1463.JPG": {
+                    title: "aespa 完美舞台視覺 🪐",
+                    desc: "將科技虛擬感與超強實力完美融合的四人體系，每一次回歸都引領著全新世代的未來審美風潮。"
+                }
+            };
+
+            const galleryImgs = Array.from(document.querySelectorAll(".gallery-item img"));
+            let currentLightboxIdx = 0;
+
+            document.querySelectorAll(".gallery-item").forEach((item, idx) => {
+                item.addEventListener("click", () => {
+                    currentLightboxIdx = idx;
+                    openLightbox(currentLightboxIdx);
+                    SynthSFX.play('success');
+                });
+            });
+
+            function openLightbox(idx) {
+                const imgEl = galleryImgs[idx];
+                const srcPath = imgEl.getAttribute("src");
+                
+                lightboxImg.src = srcPath;
+                
+                const details = photoDetails[srcPath] || { title: "太空美景 🌠", desc: "這段星雲中藏著無窮的秘密..." };
+                lightboxTitle.textContent = details.title;
+                lightboxDesc.textContent = details.desc;
+
+                lightbox.style.display = "flex";
+                setTimeout(() => lightbox.classList.add("active"), 10);
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove("active");
+                setTimeout(() => lightbox.style.display = "none", 400);
+                SynthSFX.play('click');
+            }
+
+            lightboxCloseBtn.addEventListener("click", closeLightbox);
+            
+            lightboxPrevBtn.addEventListener("click", () => {
+                currentLightboxIdx = (currentLightboxIdx - 1 + galleryImgs.length) % galleryImgs.length;
+                openLightbox(currentLightboxIdx);
+                SynthSFX.play('click');
+            });
+
+            lightboxNextBtn.addEventListener("click", () => {
+                currentLightboxIdx = (currentLightboxIdx + 1) % galleryImgs.length;
+                openLightbox(currentLightboxIdx);
+                SynthSFX.play('click');
+            });
+
+            lightbox.addEventListener("click", (e) => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+        });
+    </script>
+
+    <!-- 🎵 K-Pop 懸浮音樂播放器 -->
+    <div id="music-player" class="music-player">
+        <div class="music-player-inner">
+            <div class="track-art-wrapper">
+                <img id="track-art" class="track-art" src="雨琦_profile.jpeg" alt="Album Art">
+            </div>
+            <div class="track-info">
+                <div id="track-title" class="track-title">Fate (命運)</div>
+                <div id="track-artist" class="track-artist">(G)I-DLE</div>
+                
+                <!-- 實時 Web Audio 頻譜視覺化畫布 -->
+                <canvas id="visualizer-canvas" width="100" height="14" style="width: 100px; height: 14px; display: none; margin-top: 4px; border-radius: 2px;"></canvas>
+                <!-- 模擬音樂跳動波形 (Fallback) -->
+                <div class="equalizer">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button id="prev-btn" class="control-btn magnetic">⏮</button>
+                <button id="play-btn" class="control-btn play-btn magnetic">▶</button>
+                <button id="next-btn" class="control-btn magnetic">⏭</button>
+            </div>
+        </div>
+        <!-- 隱藏的 HTML5 Audio 標籤，載入真實音樂 -->
+        <audio id="main-audio" src="Fate.mp3" loop></audio>
+    </div>
+
+    <!-- 🚀 磨砂玻璃寬頁尾 -->
+    <footer class="footer-section">
+        <div class="footer-content">
+            <div class="footer-left">
+                <h3>顏宏育 🌌 Personal Space</h3>
+                <p>Every atom in your body came from a star that exploded. And, the atoms in your left hand probably came from a different star than your right hand.</p>
+            </div>
+            <div class="footer-right">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">STATUS: ACTIVE // ALL SYSTEMS OPERATIONAL</span>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com" target="_blank" class="social-icon magnetic" title="GitHub">🐙</a>
+                    <a href="https://instagram.com" target="_blank" class="social-icon magnetic" title="Instagram">📸</a>
+                    <a href="mailto:your-email@example.com" class="social-icon magnetic" title="Email">✉️</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 顏宏育. All Space-Time Rights Reserved. Crafted with Star Dust ✨</p>
+        </div>
+    </footer>
+</body>
+
+</html>
